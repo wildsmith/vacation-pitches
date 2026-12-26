@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Vacation image placeholder</title>
+  <desc id="desc">A stylized beach scene placeholder with sun, ocean, and sand.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#bfe8ff"/>
+      <stop offset="100%" stop-color="#fff5d6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#1b75bb"/>
+      <stop offset="100%" stop-color="#53c7d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1260" cy="190" r="95" fill="#ffcf66"/>
+  <path d="M0 520 C240 470 390 570 640 520 C890 470 1040 570 1280 520 C1430 490 1530 495 1600 520 L1600 900 L0 900 Z" fill="url(#sea)"/>
+  <path d="M0 690 C260 650 430 720 680 690 C930 660 1110 725 1360 690 C1470 675 1540 675 1600 690 L1600 900 L0 900 Z" fill="#f7d9a8"/>
+  <text x="800" y="785" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="700" fill="#172033">
+    Add your vacation photo here
+  </text>
+</svg>

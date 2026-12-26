@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Spring 2027 Kids-Free Escape</title>
+    <meta name="description" content="A Reveal.js vacation pitch deck for a 4-night adults-only spring 2027 getaway.">
+    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/white.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yellowtail&family=Yeseva+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/custom.css">
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-markdown="slides.md"
+          data-separator="^\n---\n$"
+          data-separator-vertical="^\n----\n$"
+          data-separator-notes="^Note:"
+          data-charset="utf-8">
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      const INK = '#06272e';
+      const FONT = 'Plus Jakarta Sans';
+      // Same colors as .r1 to .r5 in custom.css.
+      const COLORS = ['#d81b60', '#00798c', '#7b2cbf', '#c2410c', '#0b7a4b'];
+      const RESORTS = [
+        ['Excellence', 'Playa Mujeres'],
+        ['Valentin', 'Imperial'],
+        ['Breathless', 'Punta Cana'],
+        ['Excellence', 'Punta Cana'],
+        ['Secrets', 'Akumal']
+      ];
+      const usd = value => '$' + value.toLocaleString('en-US');
+
+      // Writes values on the bars so the numbers are readable from the couch.
+      const barLabels = {
+        id: 'barLabels',
+        afterDatasetsDraw(chart, args, options) {
+          if (!options.format) return;
+          const { ctx } = chart;
+          ctx.save();
+          ctx.fillStyle = INK;
+          ctx.font = `700 24px "${FONT}"`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          chart.getDatasetMeta(options.dataset).data.forEach((bar, i) => {
+            ctx.fillText(options.format(i), bar.x, bar.y - 6);
+          });
+          ctx.restore();
+        }
+      };
+
+      // Draws the $4,000 budget line on the cost chart.
+      const budgetLine = {
+        id: 'budgetLine',
+        afterDatasetsDraw(chart, args, options) {
+          if (!options.value) return;
+          const { ctx, chartArea, scales } = chart;
+          const y = scales.y.getPixelForValue(options.value);
+          ctx.save();
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(chartArea.left, y);
+          ctx.lineTo(chartArea.right, y);
+          ctx.stroke();
+          ctx.fillStyle = INK;
+          ctx.font = `700 22px "${FONT}"`;
+          ctx.textAlign = 'left';
+          options.label.forEach((line, i) => ctx.fillText(line, chartArea.right + 14, y - 4 + i * 28));
+          ctx.restore();
+        }
+      };
+
+      function barOptions({ format, tick, labelDataset = 0, legend = false, stacked = false, budget = 0 }) {
+        return {
+          responsive: true,
+          maintainAspectRatio: false,
+          devicePixelRatio: Math.max(2, window.devicePixelRatio || 1),
+          layout: { padding: { top: 40, right: budget ? 165 : 0 } },
+          plugins: {
+            legend: {
+              display: legend,
+              labels: { color: INK, font: { family: FONT, size: 24, weight: '700' }, padding: 24 }
+            },
+            tooltip: { titleFont: { size: 22 }, bodyFont: { size: 22 }, padding: 14, callbacks: { label: item => `${item.dataset.label}: ${tick(item.parsed.y)}` } },
+            barLabels: { format, dataset: labelDataset },
+            budgetLine: { value: budget, label: ['Our $4,000', 'target'] }
+          },
+          scales: {
+            x: {
+              stacked,
+              ticks: { color: INK, font: { family: FONT, size: 19, weight: '700' }, autoSkip: false, maxRotation: 0 },
+              grid: { display: false }
+            },
+            y: {
+              stacked,
+              beginAtZero: true,
+              suggestedMax: budget ? 5500 : undefined,
+              ticks: { color: INK, font: { family: FONT, size: 20 }, callback: tick },
+              grid: { color: 'rgba(6, 39, 46, 0.12)' }
+            }
+          }
+        };
+      }
+
+      function drawBars(slide, id, datasets, options) {
+        const canvas = slide.querySelector('#' + id);
+        if (!canvas || canvas.dataset.rendered) return;
+        canvas.dataset.rendered = 'true';
+        new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: RESORTS,
+            datasets: datasets.map(d => ({ maxBarThickness: 120, borderRadius: 4, ...d }))
+          },
+          options: barOptions(options),
+          plugins: [barLabels, budgetLine]
+        });
+      }
+
+      function buildCharts(slide) {
+        // Planning estimates, not quotes. Update these when real prices come in.
+        const entry = [3900, 3700, 3600, 3800, 4100];
+        const upgrade = [900, 400, 450, 700, 650];
+
+        drawBars(slide, 'costChart', [
+          { label: 'Entry suite', data: entry, backgroundColor: '#0077b6' },
+          {
+            label: 'Room upgrade',
+            data: upgrade,
+            backgroundColor: '#ff7a59',
+            borderColor: '#ffffff',
+            borderWidth: { bottom: 2 },
+            borderSkipped: false
+          }
+        ], {
+          format: i => usd(entry[i] + upgrade[i]),
+          tick: usd,
+          labelDataset: 1,
+          legend: true,
+          stacked: true,
+          budget: 4000
+        });
+
+        const minutes = [35, 35, 45, 45, 65];
+        drawBars(slide, 'travelChart', [
+          { label: 'Transfer', data: minutes, backgroundColor: COLORS }
+        ], { format: i => `${minutes[i]} min`, tick: value => `${value} min` });
+
+        const reviews = [18800, 6000, 8100, 24600, 5000];
+        const count = value => value.toLocaleString('en-US');
+        drawBars(slide, 'reviewChart', [
+          { label: 'Google reviews', data: reviews, backgroundColor: COLORS }
+        ], { format: i => count(reviews[i]), tick: count });
+      }
+
+      const maps = [];
+      const OFFSETS = { left: [-14, 0], right: [14, 0], top: [0, -14] };
+
+      // Each pin: [lat, lng, label, side of the pin the label sits on, color].
+      function drawMap(slide, id, bounds, pins) {
+        const element = slide.querySelector('#' + id);
+        if (!element || element.dataset.rendered) return;
+        element.dataset.rendered = 'true';
+
+        const map = L.map(element, { scrollWheelZoom: false, keyboard: false, zoomControl: false, zoomSnap: 0.25 });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(map);
+        map.fitBounds(bounds);
+
+        pins.forEach(([lat, lng, label, direction, color = INK]) => {
+          const tooltip = L.tooltip({ permanent: true, direction, className: 'pin', offset: OFFSETS[direction] })
+            .setContent(label);
+          L.circleMarker([lat, lng], { radius: 12, color: '#ffffff', weight: 4, fillColor: color, fillOpacity: 1 })
+            .bindTooltip(tooltip)
+            .addTo(map);
+          tooltip.getElement().style.setProperty('--pin', color);
+        });
+        maps.push(map);
+      }
+
+      function buildMaps(slide) {
+        drawMap(slide, 'mexicoMap', [[20.12, -87.75], [21.36, -86.45]], [
+          [21.2430, -86.8053, '1. Excellence Playa Mujeres', 'left', COLORS[0]],
+          [20.7722, -86.9523, '2. Valentin Imperial', 'left', COLORS[1]],
+          [20.3962, -87.3183, '5. Secrets Akumal', 'right', COLORS[4]],
+          [21.0400, -86.8740, 'Cancun airport', 'left'],
+          [20.2146, -87.4294, 'Tulum ruins', 'right'],
+          [21.2372, -86.7350, 'Isla Mujeres', 'right']
+        ]);
+        drawMap(slide, 'drMap', [[18.42, -68.80], [18.88, -68.22]], [
+          [18.8272, -68.6015, '4. Excellence Punta Cana', 'top', COLORS[3]],
+          [18.8089, -68.5801, '3. Breathless Punta Cana', 'right', COLORS[2]],
+          [18.6792, -68.4157, '7. Secrets Royal Beach', 'left'],
+          [18.4727, -68.3995, '13. Sanctuary Cap Cana', 'left'],
+          [18.5706, -68.3664, 'Punta Cana airport', 'left']
+        ]);
+      }
+
+      // Builds a chart or map the first time its slide is shown. Hidden slides
+      // have no size, so anything drawn earlier comes out blank.
+      function initializeDeckWidgets({ currentSlide }) {
+        if (currentSlide.querySelector('canvas')) buildCharts(currentSlide);
+        if (currentSlide.querySelector('.map-panel')) buildMaps(currentSlide);
+      }
+
+      // Tells the CSS how far the window extends past the 16:9 canvas.
+      function fitBleed() {
+        const scale = Reveal.getScale();
+        const view = Reveal.getViewportElement();
+        const { width, height } = Reveal.getConfig();
+        const root = document.documentElement.style;
+        root.setProperty('--bx', Math.max(0, Math.ceil((view.offsetWidth / scale - width) / 2)) + 'px');
+        root.setProperty('--by', Math.max(0, Math.ceil((view.offsetHeight / scale - height) / 2)) + 'px');
+        maps.forEach(map => map.invalidateSize());
+      }
+
+      Reveal.initialize({
+        width: 1600,
+        height: 900,
+        margin: 0,
+        maxScale: 4,
+        hash: true,
+        slideNumber: true,
+        controls: true,
+        progress: true,
+        center: false,
+        transition: 'fade',
+        backgroundTransition: 'fade',
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+      });
+
+      // Click any photo to see it full screen.
+      function enablePhotoLightbox() {
+        document.querySelectorAll('.reveal .slides img').forEach(img => {
+          if (!img.closest('.leaflet-container, a')) img.setAttribute('data-preview-image', '');
+        });
+        // Reveal only listens for photo clicks if it finds marked photos.
+        Reveal.sync();
+      }
+
+      Reveal.on('ready', fitBleed);
+      Reveal.on('resize', fitBleed);
+      Reveal.on('ready', enablePhotoLightbox);
+      Reveal.on('ready', initializeDeckWidgets);
+      Reveal.on('slidechanged', initializeDeckWidgets);
+    </script>
+  </body>
+</html>

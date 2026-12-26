@@ -1,0 +1,96 @@
+# Image manifest for download_images.sh.
+# Format:
+# filename|url
+#
+# Every file is resized to 1920px wide or less and saved as JPEG.
+# Keep the filenames. slides.md depends on them.
+# To swap a photo, change the URL and run: ./download_images.sh --force <filename>
+# Credits and licenses: assets/CREDITS.md
+
+# Title slide: Excellence Punta Cana beach, resort website
+hero-tropical.jpg|https://f0dca1de7d385119e393-28032ec2b4f75a4bef4ab11f7bf536b1.ssl.cf1.rackcdn.com/u/_destino/Excellence-Punta-Cana-Beach-Overview.jpg
+
+# Excellence Playa Mujeres: resort website
+excellence-playa-mujeres-hero.jpg|https://f787210c53b427feeaeb-c28b6597e65b423090025cb75a9bf15e.ssl.cf1.rackcdn.com/u/_resort/best-all-inclusive-resorts-in-cancun-excellence-playa-mujeres.jpg
+excellence-playa-mujeres-pool.jpg|https://f787210c53b427feeaeb-c28b6597e65b423090025cb75a9bf15e.ssl.cf1.rackcdn.com/u/_lifestyle/playa-mujeres-resorts.jpg
+excellence-playa-mujeres-room.jpg|https://f787210c53b427feeaeb-c28b6597e65b423090025cb75a9bf15e.ssl.cf1.rackcdn.com/u/_habitaciones/luxury-suite-ocean-view-with-terrace-jacuzzi.jpg
+
+# Valentin Imperial Riviera Maya: resort website (WebP source)
+valentin-imperial-hero.jpg|https://www.valentinmaya.com/data/webp/valentinimperialrivieramaya-goldenpool6175-6c4f193d89b23ff62e4791b6e1ea7fca.webp
+valentin-imperial-pool.jpg|https://www.valentinmaya.com/data/webp/valentinimperialrivieramaya-mainpool3837-8343265cb7dfc1f339079747f0492b33.webp
+valentin-imperial-room.jpg|https://www.valentinmaya.com/data/webp/valentinimperialrivieramaya-goldenswimupjr.suiteterraza-1571-2e412eb89030447bd790035775209847.webp
+
+# Breathless Punta Cana: Sunwing hotel gallery
+breathless-punta-cana-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/PUJ8BP/16X9/002.jpg
+breathless-punta-cana-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/PUJ8BP/16X9/003.jpg
+breathless-punta-cana-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/PUJ8BP/AQE/16X9/001.jpg
+
+# Excellence Punta Cana: resort website
+excellence-punta-cana-hero.jpg|https://f0dca1de7d385119e393-28032ec2b4f75a4bef4ab11f7bf536b1.ssl.cf1.rackcdn.com/u/_destino/punta-cana-all-inclusive-resort-adults-only.jpg
+excellence-punta-cana-pool.jpg|https://f0dca1de7d385119e393-28032ec2b4f75a4bef4ab11f7bf536b1.ssl.cf1.rackcdn.com/u/_destino/XPC_Pool_Overview_afternoon_4-3.jpg
+excellence-punta-cana-room.jpg|https://f0dca1de7d385119e393-28032ec2b4f75a4bef4ab11f7bf536b1.ssl.cf1.rackcdn.com/u/_habitaciones/excellence-punta-cana-suites-ocean-view.jpg
+
+# Secrets Akumal: Sunwing hotel gallery
+secrets-akumal-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SA/16x9/001.jpg
+secrets-akumal-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SA/16x9/002.jpg
+secrets-akumal-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SA/PNZ/16X9/001.jpg
+
+# Secrets The Vine Cancun: Sunwing hotel gallery
+secrets-vine-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8ST/16X9/006.jpg
+secrets-vine-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8ST/16X9/005.jpg
+secrets-vine-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8ST/JWR/16X9/001.jpg
+
+# Secrets Royal Beach Punta Cana: Sunwing hotel gallery
+secrets-royal-beach-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/PUJ8SR/16X9/005.jpg
+secrets-royal-beach-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/PUJ8SR/16X9/001.jpg
+secrets-royal-beach-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/PUJ8SR/LZJ/16x9/001.jpg
+
+# Breathless Riviera Cancun: Sunwing hotel gallery
+breathless-riviera-cancun-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8BR/16x9/026.jpg
+breathless-riviera-cancun-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8BR/16x9/015.jpg
+breathless-riviera-cancun-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8BR/RPZ/16X9/001.jpg
+
+# Hyatt Zilara Cancun: WestJet Vacations hotel gallery
+hyatt-zilara-cancun-hero.jpg|https://assets.vacationvaults.ca/image/upload/c_limit,w_1920/f_jpg/q_auto/v1/hotel-images/CUNRO2/002.jpg
+hyatt-zilara-cancun-pool.jpg|https://assets.vacationvaults.ca/image/upload/c_limit,w_1920/f_jpg/q_auto/v1/hotel-images/CUNRO2/PSK/004.jpg
+hyatt-zilara-cancun-room.jpg|https://assets.vacationvaults.ca/image/upload/c_limit,w_1920/f_jpg/q_auto/v1/hotel-images/CUNRO2/PD2V/003.jpg
+
+# Excellence El Carmen: resort website
+excellence-el-carmen-hero.jpg|https://76a7b323da8554ec22e0-d946e249d9a895ced1092e3c543d8d1e.ssl.cf1.rackcdn.com/u/_resort/beach-dominican-republic-resort-all-inclusive-deals.jpg
+excellence-el-carmen-pool.jpg|https://76a7b323da8554ec22e0-d946e249d9a895ced1092e3c543d8d1e.ssl.cf1.rackcdn.com/u/_habitaciones/dominican-republic-swim-up-suites.jpg
+excellence-el-carmen-room.jpg|https://76a7b323da8554ec22e0-d946e249d9a895ced1092e3c543d8d1e.ssl.cf1.rackcdn.com/u/_habitaciones/luxury-junior-suite-ocean-view-punta-cana-1.jpg
+
+# Live Aqua Cancun: resort website
+live-aqua-cancun-hero.jpg|https://image-tc.galaxy.tf/wijpeg-edjb9dx2o6htij66lzho7uxux/sea-corner-3-result_standard.jpg
+live-aqua-cancun-pool.jpg|https://image-tc.galaxy.tf/wijpeg-b59688akuzv27e653mdtoxtt1/2099531-morning1-3840x2160-4k_standard.jpg
+live-aqua-cancun-room.jpg|https://image-tc.galaxy.tf/wijpeg-7ghzejjwqwpv4jgsgyqkbf8nl/premium-ocean-view-king-result_standard.jpg
+
+# Secrets Maroma Beach: Sunwing hotel gallery
+secrets-maroma-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SM/16X9/001.jpg
+secrets-maroma-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SM/16X9/007.jpg
+secrets-maroma-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SM/CFL/16X9/001.jpg
+
+# Sanctuary Cap Cana: resort press photos via a travel agency and Robb Report
+sanctuary-cap-cana-hero.jpg|https://monvoyagemonagence.ca/wp-content/uploads/2020/10/PUJ_SanctuaryCapCana_Aerial_001.jpg
+sanctuary-cap-cana-pool.jpg|https://robbreport.com/wp-content/uploads/2018/12/Sanctuary-Cap-Cana-Main-Pool-Couple.jpg
+sanctuary-cap-cana-room.jpg|https://robbreport.com/wp-content/uploads/2018/12/Sanctuary-Cap-Cana-Castle-Island-Suite-Master-Bedroom-2.jpg
+
+# Secrets Riviera Cancun: Sunwing hotel gallery
+secrets-riviera-cancun-hero.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SR/16X9/001.jpg
+secrets-riviera-cancun-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SR/QOY/16X9/001.jpg
+secrets-riviera-cancun-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/CUN8SR/EKW/16X9/001.jpg
+
+# Secrets St. Lucia: the hero is a Pitons photo from Wikimedia Commons.
+# The newly renovated resort has no exterior photos in the gallery used here.
+secrets-st-lucia-hero.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gros_and_Petit_Pitons_-_55373849487.jpg/1920px-Gros_and_Petit_Pitons_-_55373849487.jpg
+secrets-st-lucia-pool.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/UVF8SL/16X9/001.jpg
+secrets-st-lucia-room.jpg|https://assets.sunwingtravelgroup.com/image/upload/c_limit,w_1920/f_jpg,q_auto/sunwing-prod/HotelImages/UVF8SL/TFN/16X9/001.jpg
+
+# Excursions and the hot dog: Wikimedia Commons
+act-turtles.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/GreenSeaTurtlesAkumalCancunMexico06.JPG/1920px-GreenSeaTurtlesAkumalCancunMexico06.JPG
+act-tulum.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Tulum-Seaside-2010.jpg/1920px-Tulum-Seaside-2010.jpg
+act-cenote.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/20230321_-_Kantun_Chi_-_6.jpg/1920px-20230321_-_Kantun_Chi_-_6.jpg
+act-isla.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Playa_Norte%2C_Isla_Mujeres_%2842695470885%29.jpg/1920px-Playa_Norte%2C_Isla_Mujeres_%2842695470885%29.jpg
+act-saona.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2023_-_Saona_Island_-_21.jpg/1920px-2023_-_Saona_Island_-_21.jpg
+act-pitons.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Gros_and_Petit_Pitons.jpg/1920px-Gros_and_Petit_Pitons.jpg
+hotdog.jpg|https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hotdog_-_Evan_Swigart.jpg/1280px-Hotdog_-_Evan_Swigart.jpg
